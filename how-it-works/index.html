@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<title>How the 2027 Mock Draft Simulator Works | [BRAND NAME]</title>
+<meta name="description" content="How CPU teams choose players, how needs change, and what happens with trades, undo, saving, sharing and data updates.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/">
+<meta property="og:url" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="[BRAND NAME]">
+<meta property="og:title" content="How the 2027 Mock Draft Simulator Works | [BRAND NAME]">
+<meta property="og:description" content="How CPU teams choose players, how needs change, and what happens with trades, undo, saving, sharing and data updates.">
+<meta property="og:image" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 mock draft simulator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How the 2027 Mock Draft Simulator Works | [BRAND NAME]">
+<meta name="twitter:description" content="How CPU teams choose players, how needs change, and what happens with trades, undo, saving, sharing and data updates.">
+<meta name="twitter:image" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/share.png">
+<meta name="twitter:image:alt" content="2027 mock draft simulator">
+<meta name="theme-color" content="#14181F">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/head.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/#organization", "name": "[BRAND NAME]", "url": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/", "logo": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/icon-512.png", "email": "[CONTACT EMAIL]"}, {"@type": "WebSite", "@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/#website", "name": "[BRAND NAME]", "url": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/", "inLanguage": "en-US", "publisher": {"@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/#organization"}}, {"@type": "WebPage", "@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/#webpage", "url": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/", "name": "How the 2027 Mock Draft Simulator Works", "description": "How CPU teams choose players, how needs change, and what happens with trades, undo, saving, sharing and data updates.", "inLanguage": "en-US", "isPartOf": {"@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/#website"}, "breadcrumb": {"@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/"}, {"@type": "ListItem", "position": 2, "name": "How the 2027 Mock Draft Simulator Works", "item": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/"}]}, {"@type": "Article", "@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/#article", "headline": "How the 2027 Mock Draft Simulator Works", "description": "How CPU teams choose players, how needs change, and what happens with trades, undo, saving, sharing and data updates.", "image": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/share.png", "author": {"@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/#organization"}, "publisher": {"@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/#organization"}, "mainEntityOfPage": {"@id": "https://rashid-freelancer.github.io/nfl-draft-simulator-preview/how-it-works/#webpage"}, "inLanguage": "en-US"}]}</script>
+</head>
+<body data-page="page" data-brand="[BRAND NAME]">
+<a class="skipmain" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../">[BRAND NAME]</a><nav aria-label="Primary"><a class="quick" href="../">Simulator</a><button type="button" id="menuBtn" aria-expanded="false" aria-controls="navlist">Menu</button><div id="navlist"><a href="../">Simulator</a><a href="../draft-order/">Draft order</a><a href="../big-board/">Big board</a><a href="../trade-value-chart/">Trade chart</a><a href="../draft-grades-methodology/">Grades</a><a href="../how-it-works/" aria-current="page">How it works</a><a href="../draft-calendar/">Calendar</a></div></nav></div></header>
+<div class="wrap">
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">How the 2027 Mock Draft Simulator Works</li></ol></nav>
+<article class="doc">
+<h1 id="how-the-2027-mock-draft-simulator-works">How the 2027 Mock Draft Simulator Works</h1>
+<p class="sample" role="note">Sample data preview: invented players, order and needs. Not real draft information.</p>
+<p>CPU teams weigh four things: the board, their needs, the position and a little chance. By [AUTHOR NAME]. Published [PUBLISH DATE], updated [UPDATE DATE].</p>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#the-four-inputs">The four inputs</a></li><li><a href="#needs-change-as-the-draft-goes">Needs change as the draft goes</a></li><li><a href="#speed-and-pause">Speed and pause</a></li><li><a href="#trades">Trades</a></li><li><a href="#grades">Grades</a></li><li><a href="#undo-and-resume">Undo and resume</a></li><li><a href="#share-and-export">Share and export</a></li><li><a href="#one-data-file-one-set-of-versions">One data file, one set of versions</a></li><li><a href="#faq">FAQ</a></li></ul></details></nav>
+<h2 id="the-four-inputs">The four inputs</h2>
+<p>A CPU team first narrows the field to the best available players on the <a href="../big-board/">big board</a>:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Overall pick</th>
+<th>Players considered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 to 10</td>
+<td>Top 4 available</td>
+</tr>
+<tr>
+<td>11 to 32</td>
+<td>Top 8</td>
+</tr>
+<tr>
+<td>33 to 100</td>
+<td>Top 16</td>
+</tr>
+<tr>
+<td>101 and later</td>
+<td>Top 32</td>
+</tr>
+</tbody>
+</table></div>
+<p>This limit stops a team from reaching far down the board. Each candidate then earns points.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board</td>
+<td>100 for the best available, 4 fewer for each place below</td>
+</tr>
+<tr>
+<td>Need</td>
+<td>High 18, Medium 10, Low 4, none 0</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>Quarterback 8; EDGE, tackle, cornerback, receiver 4; kicker, punter, long snapper minus 10; others 0</td>
+</tr>
+<tr>
+<td>Chance</td>
+<td>A random 0 to 8</td>
+</tr>
+</tbody>
+</table></div>
+<p>The highest total is picked. A tie goes to the better board rank.</p>
+<h3 id="are-there-any-other-limits">Are there any other limits?</h3>
+<p>Yes, two. A CPU team passes on quarterbacks when it has no need there or has already drafted one, and it leaves kickers, punters and long snappers until round 6. Either limit gives way only if no other candidate is in range.</p>
+<h3 id="why-did-the-cpu-take-that-player">Why did the CPU take that player?</h3>
+<p>Open <strong>Why this pick</strong> in the tracker to see his board rank, the team's need level and the position points.</p>
+<h2 id="needs-change-as-the-draft-goes">Needs change as the draft goes</h2>
+<p>When a team drafts a position, its need there drops one level. Trades change who picks, not what a team needs. The starting needs are a dated snapshot, version sample 0.1.</p>
+<h2 id="speed-and-pause">Speed and pause</h2>
+<p>Normal speed shows CPU picks one at a time. Instant jumps to your turn, and the pick tracker lists what happened. You can switch speed or pause at any point. The draft also pauses when you leave the tab.</p>
+<h2 id="trades">Trades</h2>
+<p>You can offer and request up to three picks a side, and each pick moves once per draft. A CPU team accepts your offer at 95 percent or more of chart value. Offers that CPU teams send you stand as made. Full values and examples are on the <a href="../trade-value-chart/">trade value chart</a>.</p>
+<h2 id="grades">Grades</h2>
+<p>Picks are scored on board value, need and position, and the class grade adds trades. See the <a href="../draft-grades-methodology/">grading method</a>.</p>
+<h2 id="undo-and-resume">Undo and resume</h2>
+<p><strong>Undo</strong> removes your last pick or trade, along with every CPU pick and trade made after it. You can repeat it back to your first move.</p>
+<p>Your draft saves in your browser after each move. Return on the same device and choose <strong>Resume draft</strong>. One draft is kept at a time. A browser can clear saved data, so download the CSV of any finished draft you want to keep.</p>
+<h2 id="share-and-export">Share and export</h2>
+<p>A finished draft can be copied as a link. Whoever opens it sees a read-only result, and their own saved draft is left alone. You can also download a PNG card or a CSV file with every pick, grade and trade.</p>
+<h2 id="one-data-file-one-set-of-versions">One data file, one set of versions</h2>
+<p>The board, order, chart, rubric and needs live in one dated data file. The draft room shows the versions in use, and the pages on this site read the same file.</p>
+<h3 id="what-happens-to-my-saved-draft-after-an-update">What happens to my saved draft after an update?</h3>
+<p>You are offered a choice: finish it on the data you started with, or start again on the latest. A shared link also opens with its original data.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="will-two-drafts-play-out-the-same-way">Will two drafts play out the same way?</h3>
+<p>Each new draft gets fresh chance values, so expect differences. Undoing a move and making the same choice replays the same CPU picks.</p>
+<h3 id="what-if-my-browser-cannot-save">What if my browser cannot save?</h3>
+<p>A message tells you. The draft carries on, and you can download the CSV when you finish.</p>
+<h3 id="how-deep-can-i-draft">How deep can I draft?</h3>
+<p>1 to 7 rounds, depending on board coverage.</p>
+<div class="share"><button type="button" data-copy-page>Copy page link</button> <button type="button" data-share-page hidden>Share</button> <span role="status"></span></div>
+</article>
+</main>
+</div>
+<footer class="site"><div class="wrap">
+<p><strong>Disclaimer:</strong> [BRAND NAME] is an independent site. It is not affiliated with or endorsed by the NFL or any NFL team. League, team and player names are used only to describe the draft.</p>
+<nav aria-label="Site information"><a href="../about/">About</a> <a href="../sources/">Sources</a> <a href="../corrections/">Corrections</a> <a href="../contact/">Contact</a> <a href="../privacy/">Privacy</a> <a href="../terms/">Terms</a> <a href="../accessibility/">Accessibility</a></nav>
+<p>Contact: [CONTACT EMAIL]</p>
+</div></footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

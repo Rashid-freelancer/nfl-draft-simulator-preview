@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<title>Shared mock draft | [BRAND NAME]</title>
+<meta name="description" content="A read-only view of a shared 2027 mock draft.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/share/">
+<meta property="og:url" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/share/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="[BRAND NAME]">
+<meta property="og:title" content="Shared mock draft | [BRAND NAME]">
+<meta property="og:description" content="A read-only view of a shared 2027 mock draft.">
+<meta property="og:image" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 mock draft simulator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shared mock draft | [BRAND NAME]">
+<meta name="twitter:description" content="A read-only view of a shared 2027 mock draft.">
+<meta name="twitter:image" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/share.png">
+<meta name="twitter:image:alt" content="2027 mock draft simulator">
+<meta name="theme-color" content="#14181F">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/head.js"></script>
+</head>
+<body data-page="share" data-brand="[BRAND NAME]">
+<a class="skipmain" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../">[BRAND NAME]</a><nav aria-label="Primary"><a class="quick" href="../">Simulator</a><button type="button" id="menuBtn" aria-expanded="false" aria-controls="navlist">Menu</button><div id="navlist"><a href="../">Simulator</a><a href="../draft-order/">Draft order</a><a href="../big-board/">Big board</a><a href="../trade-value-chart/">Trade chart</a><a href="../draft-grades-methodology/">Grades</a><a href="../how-it-works/">How it works</a><a href="../draft-calendar/">Calendar</a></div></nav></div></header>
+<div class="wrap">
+<main id="main" tabindex="-1">
+<h1>Shared 2027 mock draft</h1>
+<p class="sample" role="note">Sample data preview: invented players, order and needs. Not real draft information.</p>
+<noscript><p class="err">The simulator needs JavaScript. The <a href="../draft-order/">draft order</a>, <a href="../big-board/">big board</a> and <a href="../trade-value-chart/">trade value chart</a> work without it.</p></noscript>
+<p class="err" id="fatal" role="alert" hidden></p>
+<p class="err" id="storemsg" role="alert" hidden></p>
+
+<section id="resume" hidden><h2>Saved draft</h2><p id="resumeText"></p><div class="row" id="resumeBtns"></div></section>
+
+<section id="setup" hidden aria-labelledby="h-setup">
+<h2 id="h-setup">Pick your teams</h2>
+<div class="row modes" role="group" aria-labelledby="h-setup" id="modes">
+<button data-mode="one">One team</button><button data-mode="several">Several</button><button data-mode="all">All 32</button></div>
+<div class="row" id="bulk"><button id="selAll">Select all</button><button id="clrAll">Clear</button></div>
+<div class="teams" id="teams" role="group" aria-label="Teams"></div>
+<details id="more"><summary><span id="moreSum"></span></summary>
+<div class="row"><span id="h-speed">CPU speed</span><span role="group" aria-labelledby="h-speed" class="speed"><button data-speed="normal">Normal</button> <button data-speed="instant">Instant</button></span></div>
+<p class="help">Normal shows each pick. Instant jumps to your turn.</p>
+<div class="row"><button class="cpuT" role="switch">CPU teams can trade with each other</button></div><p class="help cpuNote"></p>
+</details>
+<div id="startbar"><p id="pickSum" aria-live="polite"></p><div class="row"><label for="rounds">Rounds</label><select id="rounds"></select><button class="primary" id="start">Start mock draft</button></div></div>
+</section>
+<p class="muted vers">Draft order <span data-t="order">sample 0.1, 2026-12-25</span> · Big board <span data-t="board">sample 0.1, 2026-12-25</span> · Trade chart <span data-t="chart">1.0, 2026-12-25</span> · Grading rubric <span data-t="rubric">1.0, 2026-12-25</span> · Team needs <span data-t="needs">sample 0.1, 2026-12-25</span></p>
+<p class="muted vers" id="coverage">Big board: 320 prospects, deep enough for all seven rounds. (Sample data.)</p>
+
+<section id="results" hidden aria-labelledby="h-res"><h2 id="h-res" tabindex="-1">Your draft class</h2><div id="resBody"></div></section>
+
+<section id="room" hidden aria-label="Draft room">
+<div id="clock"><div><strong id="clockMain" tabindex="-1"></strong><span id="clockSub"></span></div><div class="ctl"><button id="pause">Pause</button><button id="undo">Undo</button></div></div>
+<div id="status"><p id="instantNote" class="ok"></p><p id="now"></p></div>
+<div id="offer" hidden class="sample"></div>
+<div class="cols">
+<div><div id="needs" tabindex="0" aria-label="Team needs"></div></div>
+<div id="colList">
+<div class="row"><label class="sr" for="q">Search name or school</label><input id="q" type="search" placeholder="Search name or school" maxlength="40" autocomplete="off"></div>
+<div class="row" id="filters" role="group" aria-label="Position group"></div>
+<button type="button" id="skip">Skip the list, go to draft actions</button>
+<ul class="list" id="list" aria-label="Available prospects"></ul>
+</div>
+<div id="colTrack" class="tab-off"><h2 class="donehead">All picks</h2><div id="track" aria-label="Pick tracker" tabindex="0"></div></div>
+</div>
+<div id="actions" class="row"><button id="tradeBtn" class="primary">Trade pick</button><span class="tabs" role="group" aria-label="View"><button data-tab="list" aria-pressed="true">Players</button><button data-tab="track" aria-pressed="false">Picks</button></span></div>
+<div class="row" id="opts" role="group" aria-label="Draft options"><span>CPU speed</span><button data-speed="normal">Normal</button><button data-speed="instant">Instant</button><button class="cpuT" role="switch">CPU trades</button><button id="quit">Back to setup</button></div>
+<p class="muted">Data: board <span data-t="board">sample 0.1, 2026-12-25</span> · order <span data-t="order">sample 0.1, 2026-12-25</span> · chart <span data-t="chart">1.0, 2026-12-25</span> · rubric <span data-t="rubric">1.0, 2026-12-25</span> · needs <span data-t="needs">sample 0.1, 2026-12-25</span><span data-sample> · sample data</span></p>
+</section>
+
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="row between"><h2 id="dlgTitle" class="m0"></h2><button id="dlgClose">Close</button></div><div id="dlgBody"></div></dialog>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<p><a href="../">Run your own mock draft</a></p>
+</main>
+</div>
+<footer class="site"><div class="wrap">
+<p><strong>Disclaimer:</strong> [BRAND NAME] is an independent site. It is not affiliated with or endorsed by the NFL or any NFL team. League, team and player names are used only to describe the draft.</p>
+<nav aria-label="Site information"><a href="../about/">About</a> <a href="../sources/">Sources</a> <a href="../corrections/">Corrections</a> <a href="../contact/">Contact</a> <a href="../privacy/">Privacy</a> <a href="../terms/">Terms</a> <a href="../accessibility/">Accessibility</a></nav>
+<p>Contact: [CONTACT EMAIL]</p>
+</div></footer>
+<script src="../data/draft-data.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>
