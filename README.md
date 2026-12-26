@@ -1,10 +1,8 @@
-# NFL Draft Simulator preview (v5 design redo)
+# TradeUpRoom preview (v6 brand and copy update)
 
-Checking-only sample preview. Sample Test Player data, noindex on every page, robots Disallow all, not launched.
+Checking-only preview. TradeUpRoom / tradeuproom.com branding, Owen Fairbanks author and owner, contact@tradeuproom.com. Domain not bought yet. Every page noindex, robots Disallow all, not launched. Internal draft data still needs real board, order and needs before public launch.
 
-Version 5 design: Google Material Design 3 chosen by Claude after internet research (325 sources), hand-written plain CSS, plus WCAG 2.2 AA, Vercel Web Interface Guidelines, Nielsen Norman Group, Anthropic frontend-design signature layer. Skill: draft-room-material.
-
-Binary PNG icons/share image excluded from UTF-8 snapshot; SVG icon included. Display font is embedded as data URI in preview CSS only because the snapshot cannot carry woff2; preview CSP therefore allows font-src data:. The real build serves fonts/display.woff2 with font-src 'self'.
+Binary PNG icons/share image excluded from UTF-8 snapshot; SVG icon included. Display font embedded as data URI in preview CSS only because snapshot cannot carry woff2; preview CSP allows font-src data:. Real build serves fonts/display.woff2.
 
 - Private main: https://github.com/Rashid-freelancer/nfl-draft-simulator
 - This preview repo: https://github.com/Rashid-freelancer/nfl-draft-simulator-preview

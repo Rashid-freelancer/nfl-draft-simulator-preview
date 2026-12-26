@@ -1,6 +1,6 @@
 {
-  "name": "[BRAND NAME] mock draft",
-  "short_name": "Mock draft",
+  "name": "TradeUpRoom",
+  "short_name": "TradeUpRoom",
   "start_url": "./",
   "display": "browser",
   "background_color": "#fcf8fe",
