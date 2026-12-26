@@ -24,21 +24,26 @@ if(["home","share"].includes(document.body.dataset.page)&&!window.MDS){
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&list.classList.contains("open")){ set(false); b.focus(); } });
   document.addEventListener("click",e=>{ if(!e.target.closest("header.site"))set(false); });
 })();
-if(matchMedia("(min-width:900px)").matches) document.querySelectorAll(".toc details").forEach(d=>d.open=true);
 // data tables: find box, column toggle, sideways cue
 document.querySelectorAll(".tbl").forEach(t=>{
   const sc=t.querySelector(".scroll"), rows=[...t.querySelectorAll("tbody tr")], tools=document.createElement("div"); tools.className="row tools";
+  const col=[...t.querySelectorAll("thead th")].findIndex(h=>h.textContent==="Position"); let pos="", apply=()=>{};
   if(t.dataset.find){ const l=document.createElement("label"), i=document.createElement("input"), n=document.createElement("span");
     l.className="find"; l.textContent=t.dataset.find+" "; i.type="search"; i.maxLength=40; n.setAttribute("role","status"); n.className="help"; l.append(i); tools.append(l,n);
     const chart=sc.getAttribute("aria-label")==="Pick values";
-    i.addEventListener("input",()=>{ const q=i.value.trim().toLowerCase(); let k=0;
-      rows.forEach(r=>{ const c=[...r.cells]; const hit=!q||(chart?c.some((x,j)=>j%2===0&&x.textContent===q):r.textContent.toLowerCase().includes(q)); r.hidden=!hit; if(hit)k++; });
-      n.textContent=q?(k?"Showing "+k+" of "+rows.length+" rows.":"No rows match. Clear the box to see all."):""; });
+    apply=()=>{ const q=i.value.trim().toLowerCase(); let k=0;
+      rows.forEach(r=>{ const c=[...r.cells]; const hit=(!pos||c[col].textContent===pos)&&(!q||(chart?c.some((x,j)=>j%2===0&&x.textContent===q):r.textContent.toLowerCase().includes(q))); r.hidden=!hit; if(hit)k++; });
+      n.textContent=q||pos?(k?"Showing "+k+" of "+rows.length+" rows.":"No rows match. Clear the box and choose All to see everything."):""; };
+    i.addEventListener("input",apply);
   }
   if(t.querySelector("th.opt")){ const b=document.createElement("button"); b.type="button"; b.className="cols-btn"; b.textContent="Show all columns"; b.setAttribute("aria-pressed","false");
     b.addEventListener("click",()=>{ const on=t.classList.toggle("all"); b.setAttribute("aria-pressed",on); b.textContent=on?"Show fewer columns":"Show all columns"; cue(); }); tools.append(b); }
   const hint=document.createElement("p"); hint.className="help hint"; hint.textContent="Swipe or scroll sideways for more columns.";
   t.prepend(tools,hint);
+  if(col>=0){ const bar=document.createElement("div"); bar.className="posbar"; bar.setAttribute("role","group"); bar.setAttribute("aria-label","Position");
+    ["All",..."QB RB WR TE OT IOL EDGE IDL LB CB S K P LS".split(" ").filter(p=>rows.some(r=>r.cells[col].textContent===p))].forEach((p,i)=>{ const b=document.createElement("button"); b.type="button"; b.textContent=p; b.setAttribute("aria-pressed",!i);
+      b.addEventListener("click",()=>{ pos=i?p:""; [...bar.children].forEach(x=>x.setAttribute("aria-pressed",x===b)); apply(); }); bar.append(b); });
+    tools.after(bar); }
   const cue=()=>{ const more=sc.scrollWidth-sc.clientWidth>1; hint.hidden=!more; t.classList.toggle("more",more&&sc.scrollLeft+sc.clientWidth<sc.scrollWidth-1); };
   sc.addEventListener("scroll",cue); window.addEventListener("resize",cue); cue();
 });

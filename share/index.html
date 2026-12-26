@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <title>Shared mock draft | [BRAND NAME]</title>
 <meta name="description" content="A read-only view of a shared 2027 mock draft.">
 <meta name="robots" content="noindex">
@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="A read-only view of a shared 2027 mock draft.">
 <meta name="twitter:image" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/share.png">
 <meta name="twitter:image:alt" content="2027 mock draft simulator">
-<meta name="theme-color" content="#14181F">
+<meta name="theme-color" content="#1b0070">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
@@ -36,8 +36,10 @@
 <header class="site"><div class="wrap"><a class="brand" href="../">[BRAND NAME]</a><nav aria-label="Primary"><a class="quick" href="../">Simulator</a><button type="button" id="menuBtn" aria-expanded="false" aria-controls="navlist">Menu</button><div id="navlist"><a href="../">Simulator</a><a href="../draft-order/">Draft order</a><a href="../big-board/">Big board</a><a href="../trade-value-chart/">Trade chart</a><a href="../draft-grades-methodology/">Grades</a><a href="../how-it-works/">How it works</a><a href="../draft-calendar/">Calendar</a></div></nav></div></header>
 <div class="wrap">
 <main id="main" tabindex="-1">
-<h1>Shared 2027 mock draft</h1>
+<div class="hero">
+<h1><span class="yr">2027</span> NFL Draft Simulator</h1>
 <p class="sample" role="note">Sample data preview: invented players, order and needs. Not real draft information.</p>
+</div>
 <noscript><p class="err">The simulator needs JavaScript. The <a href="../draft-order/">draft order</a>, <a href="../big-board/">big board</a> and <a href="../trade-value-chart/">trade value chart</a> work without it.</p></noscript>
 <p class="err" id="fatal" role="alert" hidden></p>
 <p class="err" id="storemsg" role="alert" hidden></p>
@@ -48,6 +50,7 @@
 <h2 id="h-setup">Pick your teams</h2>
 <div class="row modes" role="group" aria-labelledby="h-setup" id="modes">
 <button data-mode="one">One team</button><button data-mode="several">Several</button><button data-mode="all">All 32</button></div>
+<p class="help legend">The number on each team is its first pick.</p>
 <div class="row" id="bulk"><button id="selAll">Select all</button><button id="clrAll">Clear</button></div>
 <div class="teams" id="teams" role="group" aria-label="Teams"></div>
 <details id="more"><summary><span id="moreSum"></span></summary>
@@ -55,7 +58,7 @@
 <p class="help">Normal shows each pick. Instant jumps to your turn.</p>
 <div class="row"><button class="cpuT" role="switch">CPU teams can trade with each other</button></div><p class="help cpuNote"></p>
 </details>
-<div id="startbar"><p id="pickSum" aria-live="polite"></p><div class="row"><label for="rounds">Rounds</label><select id="rounds"></select><button class="primary" id="start">Start mock draft</button></div></div>
+<div id="startbar"><p id="pickSum" aria-live="polite"></p><div class="row"><label for="rounds">Rounds</label><select id="rounds"></select><button class="primary" id="start">Start mock draft</button></div><p class="fine">Independent site. Not affiliated with or endorsed by the NFL or any team.</p></div>
 </section>
 <p class="muted vers">Draft order <span data-t="order">sample 0.1, 2026-12-25</span> · Big board <span data-t="board">sample 0.1, 2026-12-25</span> · Trade chart <span data-t="chart">1.0, 2026-12-25</span> · Grading rubric <span data-t="rubric">1.0, 2026-12-25</span> · Team needs <span data-t="needs">sample 0.1, 2026-12-25</span></p>
 <p class="muted vers" id="coverage">Big board: 320 prospects, deep enough for all seven rounds. (Sample data.)</p>
@@ -64,6 +67,8 @@
 
 <section id="room" hidden aria-label="Draft room">
 <div id="clock"><div><strong id="clockMain" tabindex="-1"></strong><span id="clockSub"></span></div><div class="ctl"><button id="pause">Pause</button><button id="undo">Undo</button></div></div>
+<progress id="prog" max="1" value="0" aria-label="Picks made"></progress>
+<ol id="rail" aria-label="Upcoming picks"></ol>
 <div id="status"><p id="instantNote" class="ok"></p><p id="now"></p></div>
 <div id="offer" hidden class="sample"></div>
 <div class="cols">
@@ -88,6 +93,7 @@
 <p><a href="../">Run your own mock draft</a></p>
 </main>
 </div>
+<nav class="bnav" aria-label="Quick links"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4c-7-1-15 4-16 16 8 1 16-6 16-16zM8 16l8-8M10 11l3 3M13 8l3 3"/></svg>Mock draft</a><a href="../big-board/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM8 9h1M8 13h1M8 17h1M12 9h5M12 13h5M12 17h5"/></svg>Big board</a><a href="../draft-order/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6h10M10 12h10M10 18h10M4 5l2-1v5M4 15h3l-3 5h3"/></svg>Order</a><a href="../trade-value-chart/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg>Trade chart</a></nav>
 <footer class="site"><div class="wrap">
 <p><strong>Disclaimer:</strong> [BRAND NAME] is an independent site. It is not affiliated with or endorsed by the NFL or any NFL team. League, team and player names are used only to describe the draft.</p>
 <nav aria-label="Site information"><a href="../about/">About</a> <a href="../sources/">Sources</a> <a href="../corrections/">Corrections</a> <a href="../contact/">Contact</a> <a href="../privacy/">Privacy</a> <a href="../terms/">Terms</a> <a href="../accessibility/">Accessibility</a></nav>

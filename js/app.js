@@ -7,7 +7,6 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const DB=window.DRAFT_DATA, BRAND=()=>document.body.dataset.brand, PAGE=document.body.dataset.page;
 let R, P, G=null, ui={mode:"one",teams:[],rounds:1,speed:"normal",cpu:true}, filter="All", timer=null, storageOK=true, shared=false;
 
-/* ---------- data ---------- */
 function validate(r){
   const e=[], ids=new Set(), ranks=new Set();
   r.prospects.forEach(p=>{ if(ids.has(p[0]))e.push("duplicate id "+p[0]); if(ranks.has(p[4]))e.push("duplicate rank "+p[4]); ids.add(p[0]); ranks.add(p[4]); if(!POS.includes(p[2]))e.push("unknown position "+p[2]); });
@@ -34,7 +33,6 @@ function assetName(a){ if(a[0]==="p"){const s=+a.slice(1), o=R.order[s-1]; retur
 const sum=list=>list.reduce((n,a)=>n+assetValue(a),0);
 const line95=total=>Math.ceil(total*95/100);
 
-/* ---------- derived state ---------- */
 function total(){ return R.order.filter(o=>o[1]<=G.rounds).length; }
 function baseOwner(a){ if(a[0]==="p") return R.order[+a.slice(1)-1][2]; return R.future&&R.future[a]?R.future[a][0]:+a.slice(1).split("-")[0]; }
 function ownerOf(a){ let o=baseOwner(a); for(const t of G.trades){ if(t.ga.includes(a))o=t.b; if(t.gb.includes(a))o=t.a; } return o; }
@@ -59,7 +57,6 @@ function replay(){
 function available(){ const used=new Set(G.picks); return R.byRank.filter(p=>!used.has(p.id)); }
 function rand(seed,a,b){ let h=seed^0x9e3779b9; for(const x of [a,b]){ h=Math.imul(h^x,0x85ebca6b); h^=h>>>13; h=Math.imul(h,0xc2b2ae35); h^=h>>>16; } return (h>>>0)/4294967296; }
 
-/* ---------- CPU ---------- */
 function cpuChoose(slot,team,state){
   const E=R.engine, av=available(), n=E.reach.find(x=>slot<=x[0])[1], win=av.slice(0,n), needs=state.needs[team], round=R.order[slot-1][1];
   let c=win.filter(p=>!(p.pos==="QB"&&(!needs.QB||state.qb[team]>0)) && !(["K","P","LS"].includes(p.pos)&&round<6));
@@ -123,7 +120,6 @@ function advance(){
   if(!userTurn()&&!G.paused) timer=setTimeout(()=>{ const before=G.picks.length, x=cpuStep(); if(x){ say("Pick "+x.slot+": "+R.teams[x.team]+" select "+x.p.name+", "+x.p.pos+"."); roundNote(before); } advance(); },R.engine.delayMs);
 }
 
-/* ---------- user actions ---------- */
 function mark(){ G.history.push([G.picks.length,G.trades.length]); }
 function draft(id){
   if($("#instantNote"))$("#instantNote").textContent="";
@@ -159,7 +155,6 @@ function undo(){
   say("Undone. CPU picks made after it were removed."); advance(); return true;
 }
 
-/* ---------- grading ---------- */
 const half=x=>Math.floor(x+0.5+1e-9);
 const letter=s=>R.rubric.bands.find(b=>s>=b[0])[1];
 function gradePick(slot,p,need){
@@ -184,7 +179,6 @@ function teamReport(team,state=replay()){
     filled:Object.keys(start).filter(k=>start[k]>=2&&got.has(k)), missed:Object.keys(start).filter(k=>start[k]===3&&!got.has(k))};
 }
 
-/* ---------- storage ---------- */
 function storeFail(){ storageOK=false; const m=$("#storemsg"); m.hidden=false; m.textContent="Error: this browser cannot save your draft. Keep this tab open, or download the CSV when you finish."; }
 function save(){ if(!G||shared)return; try{ localStorage.setItem(KEY,JSON.stringify(G)); }catch(e){ storeFail(); } }
 /* Saved drafts and share links are untrusted. State is rebuilt from an allowlist, never used as parsed. */
@@ -235,7 +229,6 @@ function showResume(){
 }
 function resume(s){ G=s; G.paused=false; useRelease(s.release); fillMeta(); enterRoom(); advance(); scrollTo(0,$(G.done?"#results":"#room").getBoundingClientRect().top+scrollY-(G.done?70:0)); }
 
-/* ---------- share, CSV, PNG ---------- */
 const b64=s=>btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function encodeShare(){
   return b64(JSON.stringify([1,G.release,G.engine,G.seed,G.teams,G.rounds,G.picks.map(i=>i.toString(36)).join("."),G.trades.map(t=>[t.after,t.a,t.ga.join(","),t.b,t.gb.join(","),t.kind==="cpu"?1:0])]));
@@ -266,15 +259,15 @@ function csv(){
 function download(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); }
 function card(){
   const c=document.createElement("canvas"); c.width=1080; c.height=1350; const x=c.getContext("2d");
-  const text=(s,px,y,size,w,col)=>{ x.fillStyle=col||"#14181F"; x.font=(w||400)+" "+size+"px system-ui,sans-serif"; x.fillText(s,px,y,1080-px-40); };
-  x.fillStyle="#F7F5F0"; x.fillRect(0,0,1080,1350);
-  text(BRAND(),60,90,34,700); text("2027 mock draft",60,150,56,800);
-  if(R.meta.sample)text("SAMPLE DATA: invented players, not real rankings",60,200,28,700,"#A12D2D");
+  const text=(s,px,y,size,w,col,disp)=>{ x.fillStyle=col||"#1c1b1f"; x.font=(disp?800:w||400)+" "+size+"px "+(disp?"DraftCond,":"")+"system-ui,sans-serif"; x.fillText(s,px,y,1080-px-40); };
+  x.fillStyle="#fcf8fe"; x.fillRect(0,0,1080,1350); x.fillStyle="#1b0070"; x.fillRect(0,0,1080,215);
+  text(BRAND(),60,75,32,700,"#c7bfff"); text("2027 mock draft",60,165,80,800,"#f6f1ff",true);
+  if(R.meta.sample)text("SAMPLE DATA: invented players, not real rankings",60,250,28,700,"#ba1a1a");
   const state=replay(), reps=G.teams.map(t=>teamReport(t,state));
-  if(reps.length===1){ const r=reps[0]; text(R.teams[r.team],60,270,40,600); text(r.cls?r.cls.letter+"  "+r.cls.score+"/100":"No picks to grade",60,370,88,800);
-    r.picks.slice(0,7).forEach((q,i)=>{ const y=450+i*80; text(q.slot+".  "+q.p.name+", "+q.p.pos,60,y,34,600); text("Grade "+q.g.letter+" ("+q.g.score+")",800,y,34); }); }
-  else{ text(reps.length===32?"All 32 teams":reps.length+" teams",60,270,40,600); const two=reps.length>16;
-    reps.forEach((r,i)=>{ const col=two?Math.floor(i/16):0, y=340+(two?i%16:i)*48, px=60+col*500; x.fillStyle="#14181F"; x.font="26px system-ui,sans-serif"; x.fillText(R.teams[r.team]+": "+(r.cls?r.cls.letter+" "+r.cls.score:"no picks"),px,y,470); }); }
+  if(reps.length===1){ const r=reps[0]; text(R.teams[r.team],60,310,44,800,null,true); text(r.cls?r.cls.letter+"  "+r.cls.score+"/100":"No picks to grade",60,420,104,800,"#5a49ca",true);
+    r.picks.slice(0,7).forEach((q,i)=>{ const y=500+i*78; text(q.slot+".  "+q.p.name+", "+q.p.pos,60,y,34,600); text("Grade "+q.g.letter+" ("+q.g.score+")",800,y,34); }); }
+  else{ text(reps.length===32?"All 32 teams":reps.length+" teams",60,305,44,800,null,true); const two=reps.length>16;
+    reps.forEach((r,i)=>{ const col=two?Math.floor(i/16):0, y=360+(two?i%16:i)*48, px=60+col*500; x.fillStyle="#14181F"; x.font="26px system-ui,sans-serif"; x.fillText(R.teams[r.team]+": "+(r.cls?r.cls.letter+" "+r.cls.score:"no picks"),px,y,470); }); }
   text("Trades: "+G.trades.length,60,1180,30); text("Board "+R.meta.board.join(", ")+" · Order "+R.meta.order.join(", "),60,1225,26);
   text("Independent site. Not affiliated with or endorsed by the NFL or any team.",60,1270,26); text(location.host||"[site address]",60,1310,26);
   return c;
@@ -286,7 +279,6 @@ function exportPNG(){
     download(b,"mock-draft.png"); },"image/png"); }catch(e){ fail(); }
 }
 
-/* ---------- UI ---------- */
 function el(tag,text,cls){ const e=document.createElement(tag); if(text!=null)e.textContent=text; if(cls)e.className=cls; return e; }
 function btn(text,fn,cls){ const b=el("button",text,cls); b.type="button"; b.addEventListener("click",fn); return b; }
 function say(m){ const l=$("#live"); l.textContent=l.textContent&&l.dataset.t==="1"?l.textContent+" "+m:m; l.dataset.t="1"; clearTimeout(say.t); say.t=setTimeout(()=>l.dataset.t="0",100); }
@@ -303,17 +295,18 @@ const nick=n=>n.split(" ").pop(), teamBtn=i=>$('#teams [data-team="'+i+'"]');
 function setupSummary(){
   const n=ui.mode==="all"?32:ui.teams.length;
   $("#pickSum").textContent=!n?"No team chosen yet":n===32?"All 32 teams, you make every pick":n===1?R.teams[ui.teams[0]]+", first pick "+firstPick(ui.teams[0]):n+" teams chosen";
+  document.body.classList.toggle("picked",n>0);
   $("#moreSum").textContent="More settings: "+(ui.speed==="instant"?"Instant":"Normal")+" speed, CPU trades "+(n===32||!ui.cpu?"off":"on");
 }
 function renderSetup(){
   $$("#modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===ui.mode));
   $("#bulk").hidden=ui.mode!=="several"; const g=$("#teams"), keep=document.activeElement&&document.activeElement.dataset.team; g.textContent="";
   Object.entries(DIVS).forEach(([div,names])=>{ const box=el("div",null,"div"); box.setAttribute("role","group"); box.setAttribute("aria-label",div); box.append(el("span",div,"divname"));
-    names.split(" ").forEach(name=>{ const i=R.teams.findIndex(t=>nick(t)===name); if(i<0)return; const on=ui.mode==="all"||ui.teams.includes(i), b=btn(name,()=>{
+    names.split(" ").forEach(name=>{ const i=R.teams.findIndex(t=>nick(t)===name); if(i<0)return; const on=ui.mode==="all"||ui.teams.includes(i), b=btn(null,()=>{
       if(ui.mode==="all"){ui.mode="several";ui.teams=[...Array(32).keys()].filter(x=>x!==i);}
       else if(ui.mode==="one")ui.teams=[i]; else ui.teams=ui.teams.includes(i)?ui.teams.filter(x=>x!==i):[...ui.teams,i];
       renderSetup(); });
-    b.dataset.team=i; b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",R.teams[i]+", first pick "+firstPick(i)); box.append(b); }); g.append(box); });
+    b.append(el("span",String(firstPick(i)),"no")," ",el("span",name,"nm")); b.dataset.team=i; b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",firstPick(i)+" "+name+", first pick, "+R.teams[i].slice(0,-name.length-1)); box.append(b); }); g.append(box); });
   if(keep!=null)teamBtn(keep).focus({preventScroll:true});
   const s=$("#rounds"); s.textContent=""; for(let r=1;r<=R.meta.maxRounds;r++){ const o=el("option",String(r)); s.append(o); } ui.rounds=Math.min(ui.rounds,R.meta.maxRounds); s.value=ui.rounds;
   $("#start").textContent=ui.mode==="all"||ui.teams.length?"Start mock draft":"Choose a team to start";
@@ -331,14 +324,17 @@ function start(seed){
   G={release:R.meta.releaseId,engine:ENGINE,seed:seed??(crypto.getRandomValues(new Uint32Array(1))[0]),teams,mode:ui.mode,rounds:ui.rounds,speed:ui.speed,cpu:ui.cpu&&teams.length<32,picks:[],trades:[],history:[],declined:[],paused:false,done:false};
   shared=false; enterRoom(); advance(); $("#clockMain").focus({preventScroll:true}); scrollTo(0,$("#room").getBoundingClientRect().top+scrollY); return true;
 }
-function enterRoom(){ $("#instantNote").textContent=""; $("#setup").hidden=true; $("#resume").hidden=true; $("#results").hidden=true; $("#room").hidden=false; $("#q").value=""; filter="All"; document.body.classList.add("drafting"); }
-function toSetup(){ stop(); document.body.classList.remove("drafting"); G=null; shared=false; if(location.hash)history.replaceState(null,"",location.pathname+location.search); useRelease(DB.current); fillMeta(); $("#room").hidden=true; $("#results").hidden=true; $("#setup").hidden=false; showResume(); renderSetup(); }
+function enterRoom(){ $("#instantNote").textContent=""; $("#setup").hidden=true; $("#resume").hidden=true; $("#results").hidden=true; $("#room").hidden=false; $("#q").value=""; filter="All"; document.body.classList.remove("results"); document.body.classList.add("drafting"); }
+function toSetup(){ stop(); document.body.classList.remove("drafting","results"); G=null; shared=false; if(location.hash)history.replaceState(null,"",location.pathname+location.search); useRelease(DB.current); fillMeta(); $("#room").hidden=true; $("#results").hidden=true; $("#setup").hidden=false; showResume(); renderSetup(); }
 function render(){
   if($("#room").hidden)return;
   const slot=Math.min(G.picks.length+1,total()), team=ownerOf("p"+slot), turn=userTurn(), state=replay();
   $("#clockMain").textContent=G.done?"Draft complete":"Pick "+slot+" · "+(turn?"Your turn":"CPU");
   $("#clockSub").textContent=G.done?"":"Round "+R.order[slot-1][1]+" · "+R.teams[team]+origin(slot,team)+(G.paused?" (paused)":"");
-  $("#room").classList.toggle("done",!!G.done);
+  $("#room").classList.toggle("done",!!G.done); $("#room").classList.toggle("turn",turn);
+  document.body.classList.toggle("results",!!G.done);
+  const prog=$("#prog"); prog.max=total(); prog.value=G.picks.length;
+  const rail=$("#rail"); rail.textContent=""; for(let s=slot;s<=Math.min(slot+7,total());s++){ const t=ownerOf("p"+s), li=el("li",null,(mine(t)?"mine":"")+(s===slot?" now":"")); li.append(el("b",String(s)),el("span",nick(R.teams[t]))); if(mine(t))li.append(el("span","your pick","sr")); rail.append(li); }
   const u=$("#undo"); u.disabled=!G.history.length; u.setAttribute("aria-label",G.history.length?"Undo your last move":"Nothing to undo yet");
   const last=state.rows[state.rows.length-1]; let next=0; for(let s=slot+1;s<=total();s++){ if(mine(ownerOf("p"+s))){next=s;break;} }
   $("#now").textContent=G.done?"Draft complete. Your grades are below.":(last?"Last: "+nick(R.teams[last.team])+" took "+last.p.name+". ":"")+(G.paused?"Paused. Trade, browse or resume. ":turn?"Tap Draft next to a player. ":"CPU is picking. Pause to trade. ")+(next?"Your next pick after this: "+next+".":"");
@@ -355,14 +351,15 @@ function render(){
 const rowCache=new Map();
 function listRow(p){
   const k=R.meta.releaseId+"/"+p.id; let x=rowCache.get(k); if(x)return x;
-  const li=el("li"), i=btn(p.rank+". "+p.name+" · "+p.pos+" · "+p.school,()=>openDetail(p),"info"); i.dataset.key="i"+p.id;
+  const li=el("li"), i=btn(null,()=>openDetail(p),"info"), need=el("span",null,"need"); i.dataset.key="i"+p.id;
+  i.append(el("span",p.rank+".","rk")," ",el("span",p.name,"nm")," ",el("span",p.pos+" · "+p.school,"meta")," ",need);
   const d=btn("Draft",()=>draft(p.id)); d.dataset.key="d"+p.id; d.setAttribute("aria-label","Draft "+p.name); li.append(i,d);
-  rowCache.set(k,x={li,d}); return x;
+  rowCache.set(k,x={li,d,need}); return x;
 }
 function renderList(){
   const list=$("#list"), top=list.scrollTop, fk=document.activeElement&&document.activeElement.dataset.key, q=$("#q").value.trim().toLowerCase(), turn=userTurn();
-  const frag=document.createDocumentFragment();
-  available().filter(p=>GROUPS[filter].includes(p.pos)&&(!q||(p.name+" "+p.school).toLowerCase().includes(q))).forEach(p=>{ const x=listRow(p); x.d.disabled=!turn; frag.append(x.li); });
+  const frag=document.createDocumentFragment(), needs=turn?replay().needs[ownerOf("p"+(G.picks.length+1))]:{};
+  available().filter(p=>GROUPS[filter].includes(p.pos)&&(!q||(p.name+" "+p.school).toLowerCase().includes(q))).forEach(p=>{ const x=listRow(p); x.d.disabled=!turn; const lv=needs[p.pos]; x.need.textContent=lv?LV[lv]+" need":""; frag.append(x.li); });
   if(!frag.childNodes.length){ const li=el("li","No prospects match. "); li.append(btn("Clear search and filters",()=>{ $("#q").value=""; filter="All"; render(); $("#q").focus(); })); frag.append(li); }
   list.replaceChildren(frag); list.scrollTop=top; if(fk){ const f=list.querySelector('[data-key="'+fk+'"]'); if(f&&!f.disabled)f.focus({preventScroll:true}); }
 }
@@ -379,7 +376,7 @@ function renderTrack(state){
   const items=[]; let round=0;
   state.rows.forEach((r,i)=>{ G.trades.forEach((x,n)=>{ if(x.after===i)items.push(tradeRow(x,n)); });
     if(r.round!==round){ if(round)items.push(el("div","Round "+round+" complete","round")); round=r.round; }
-    const row=el("div",null,"pickrow"); row.append(el("div",r.slot+". "+R.teams[r.team]+origin(r.slot,r.team)+": "+r.p.name+", "+r.p.pos));
+    const row=el("div",null,"pickrow"+(mine(r.team)?" mine":"")); row.append(el("div",r.slot+". "+R.teams[r.team]+origin(r.slot,r.team)+": "+r.p.name+", "+r.p.pos));
     let d; if(mine(r.team))d=gradeDetails(r.slot,r.p,r.need); else{ d=el("details"); d.append(el("summary","Why this pick"),el("p","Board rank "+r.p.rank+", need "+LV[r.need]+", position value "+(R.engine.pos[r.p.pos]||0)+", plus a little chance.")); }
     d.dataset.k=r.slot; d.open=open.has(String(r.slot)); row.append(d); items.push(row); });
   G.trades.forEach((x,n)=>{ if(x.after>=state.rows.length)items.push(tradeRow(x,n)); });
@@ -413,7 +410,7 @@ function openTrade(preset){
     const tabs=el("div",null,"ttabs"); [["ga","You give"],["gb","You get"]].forEach(([k,t])=>{ const x=btn(t+" ("+s[k].length+")",()=>{ s.tab=k; draw(); }); x.dataset.k="tab"+k; x.setAttribute("aria-pressed",(s.tab||"ga")===k); tabs.append(x); }); body.append(tabs);
     const pr=el("div",null,"pair"), l1=side("You give",s.a,"ga"), l2=side("You get",s.b,"gb"); ((s.tab||"ga")==="ga"?l2:l1).classList.add("tab-off"); pr.append(l1,l2); body.append(pr);
     const foot=el("div",null,"tradefoot");
-    foot.append(el("p","You give "+give+" · You get "+get+" · Gap "+(gap>0?"+":"")+gap+(get&&give?(gap>0?" (you give more)":gap<0?" (you get more)":" (even)"):"")));
+    const sums=el("p",null,"sums"); sums.append("You give ",el("b",String(give))," · You get ",el("b",String(get))," · Gap "+(gap>0?"+":"")+gap+(get&&give?(gap>0?" (you give more)":gap<0?" (you get more)":" (even)"):"")); foot.append(sums);
     const verdict=own?"Both teams are yours: the trade goes through when you confirm.":!get?"Choose the picks you want.":meets?"Meets the 95 percent line ("+line+"). The CPU will accept.":"Short by "+(line-give)+" of the 95 percent line ("+line+"). The CPU will reject.";
     foot.append(el("p",verdict,own||meets?"ok":"err"));
     const sc=el("div",null,"scale"), max=Math.max(give,get,1); sc.setAttribute("aria-hidden","true"); const fill=el("i"), mk=el("b"); fill.style.width=(100*give/max)+"%"; mk.style.left="calc("+(100*line/max)+"% - 3px)"; sc.append(fill,mk); foot.append(sc);
@@ -438,15 +435,16 @@ function showResults(){
   const state=replay();
   G.teams.forEach(t=>{ const r=teamReport(t,state), sec=el("section"); sec.append(el("h3",R.teams[t]));
     if(!r.cls){ sec.append(el("p","No picks to grade.")); b.append(sec); return; }
-    sec.append(el("p",r.cls.letter,"grade"),el("p","Class score "+r.cls.score+" of 100. Pick average "+r.cls.avg.toFixed(1)+", trade adjustment "+(r.cls.adj>0?"+":"")+r.cls.adj.toFixed(1)+"."),
-      el("p","Best value: "+(r.best?r.best.p.name+" at "+r.best.slot:"none")+". Biggest reach: "+(r.reach?r.reach.p.name+" at "+r.reach.slot:"none")+"."),
+    const card=el("div",null,"scorecard"), facts=el("div",null,"facts");
+    card.append(el("p",r.cls.letter,"grade"),el("p","Class score "+r.cls.score+" of 100. Pick average "+r.cls.avg.toFixed(1)+", trade adjustment "+(r.cls.adj>0?"+":"")+r.cls.adj.toFixed(1)+"."));
+    facts.append(el("p","Best value: "+(r.best?r.best.p.name+" at "+r.best.slot:"none")+". Biggest reach: "+(r.reach?r.reach.p.name+" at "+r.reach.slot:"none")+"."),
       el("p","Needs filled: "+(r.filled.join(", ")||"none")+". Missed: "+(r.missed.join(", ")||"none")+"."));
+    sec.append(card,facts);
     r.picks.forEach(q=>{ const d=el("div",null,"pickrow"); d.append(el("div",q.slot+". "+q.p.name+", "+q.p.pos+origin(q.slot,r.team)+". "+q.g.why),gradeDetails(q.slot,q.p,q.need)); sec.append(d); }); b.append(sec); });
   if(G.trades.length){ b.append(el("h3","Trades")); G.trades.forEach((x,n)=>b.append(tradeRow(x,n))); }
-  say("Draft complete. Grades are ready."); $("#h-res").focus();
+  document.body.classList.add("results"); say("Draft complete. Grades are ready."); $("#h-res").focus();
 }
 
-/* ---------- events ---------- */
 $$("#modes button").forEach(b=>b.onclick=()=>{ ui.mode=b.dataset.mode; if(ui.mode==="one")ui.teams=ui.teams.slice(0,1); renderSetup(); });
 $("#selAll").onclick=()=>{ ui.teams=[...Array(32).keys()]; renderSetup(); };
 $("#clrAll").onclick=()=>{ ui.teams=[]; renderSetup(); };

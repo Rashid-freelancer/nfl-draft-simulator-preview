@@ -3,8 +3,8 @@
   "short_name": "Mock draft",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#F7F5F0",
-  "theme_color": "#14181F",
+  "background_color": "#fcf8fe",
+  "theme_color": "#1b0070",
   "icons": [
     {
       "src": "img/icon-192.png",
