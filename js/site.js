@@ -17,7 +17,7 @@ document.querySelectorAll(".share").forEach(box=>{
 });
 window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
 // the app script did not run at all
-if(["home","share"].includes(document.body.dataset.page)&&!window.MDS){
+if(["home","share"].includes(document.body.dataset.page)&&document.documentElement.dataset.app!=="ready"){
   const f=document.getElementById("fatal"), s=document.getElementById("setup");
   if(f){ f.hidden=false; f.textContent="Sorry, the simulator could not load. Reload the page to try again."; } if(s)s.hidden=true;
 }

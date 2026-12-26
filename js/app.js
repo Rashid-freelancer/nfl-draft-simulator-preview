@@ -229,15 +229,16 @@ function resume(s){ G=s; G.paused=false; useRelease(s.release); fillMeta(); ente
 
 const b64=s=>btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function encodeShare(){
-return b64(JSON.stringify([1,G.release,G.engine,G.seed,G.teams,G.rounds,G.picks.map(i=>i.toString(36)).join("."),G.trades.map(t=>[t.after,t.a,t.ga.join(","),t.b,t.gb.join(","),t.kind==="cpu"?1:0])]));
+return b64(JSON.stringify([2,G.release,G.engine,G.seed,G.teams,G.rounds,G.picks.map(i=>i.toString(36).padStart(2,"0")).join(""),G.trades.map(t=>[t.after,t.a,t.ga.join(","),t.b,t.gb.join(","),t.kind==="cpu"?1:0])]));
 }
 function decodeShare(str){
 if(str.length>MAX_LINK||!/^[A-Za-z0-9_-]+$/.test(str))throw 0;
 const data=JSON.parse(atob(str.replace(/-/g,"+").replace(/_/g,"/")));
 if(!isList(data,8))throw 0;
 const [v,rel,eng,seed,teams,rounds,pk,tr]=data;
-if(v!==1||!useRelease(rel)||!isInt(seed,0,4294967295)||!isInt(rounds,1,R.meta.maxRounds)||!teamList(teams)||typeof pk!=="string"||!/^[0-9a-z]+(\.[0-9a-z]+)*$/.test(pk)||!isList(tr,MAX_TRADES))throw 0;
-const picks=pk.split(".").map(x=>parseInt(x,36));
+if(![1,2].includes(v)||!useRelease(rel)||!isInt(seed,0,4294967295)||!isInt(rounds,1,R.meta.maxRounds)||!teamList(teams)||typeof pk!=="string"||!isList(tr,MAX_TRADES))throw 0;
+if(v===1?!/^[0-9a-z]+(\.[0-9a-z]+)*$/.test(pk):!/^([0-9a-z]{2})+$/.test(pk))throw 0;
+const picks=v===1?pk.split(".").map(x=>parseInt(x,36)):pk.match(/../g).map(x=>parseInt(x,36));
 G={release:R.meta.releaseId,engine:Number.isInteger(eng)?eng:ENGINE,seed,teams:[...teams],rounds,picks,trades:[],history:[],declined:[],speed:"normal",cpu:false,paused:true,done:true,mode:"one"};
 if(picks.length!==total()||!unique(picks)||!picks.every(i=>P.has(i)))throw 0;
 const trades=cleanTrades(R,tr.map(t=>{ if(!isList(t,6)||typeof t[2]!=="string"||typeof t[4]!=="string")throw 0; return {after:t[0],a:t[1],ga:t[2].split(","),b:t[3],gb:t[4].split(","),kind:t[5]?"cpu":"user"}; }),picks.length);
@@ -500,5 +501,6 @@ if(hasShare){ location.replace((location.protocol==="file:"?"share/index.html":"
 presetFromHash(); showResume(); renderSetup();
 }
 window.addEventListener("hashchange",()=>location.reload());
-window.MDS={broken,get G(){return G},get R(){return R},ui,DB,validate,val,assetValue,gradePick,classGrade,tradeAdj,line95,checkTrade,doTrade,draft,undo,start,available,ownerOf,replay,tradeable,cpuOffer,cpuChoose,csv,card,shareURL,teamReport,renderSetup,advance,sum};
+document.documentElement.dataset.app="ready";
+if(location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname))window.MDS={broken,get G(){return G},get R(){return R},ui,DB,validate,val,assetValue,gradePick,classGrade,tradeAdj,line95,checkTrade,doTrade,draft,undo,start,available,ownerOf,replay,tradeable,cpuOffer,cpuChoose,csv,card,shareURL,teamReport,renderSetup,advance,sum};
 try{ boot(); }catch(e){ console.warn(e); broken("Something went wrong while starting."); }
