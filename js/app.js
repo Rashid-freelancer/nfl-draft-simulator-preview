@@ -278,6 +278,17 @@ download(b,"mock-draft.png"); },"image/png"); }catch(e){ fail(); }
 
 function el(tag,text,cls){ const e=document.createElement(tag); if(text!=null)e.textContent=text; if(cls)e.className=cls; return e; }
 function btn(text,fn,cls){ const b=el("button",text,cls); b.type="button"; b.addEventListener("click",fn); return b; }
+const TEAM_ABBR={"Arizona Cardinals":"ARI","Atlanta Falcons":"ATL","Baltimore Ravens":"BAL","Buffalo Bills":"BUF","Carolina Panthers":"CAR","Chicago Bears":"CHI","Cincinnati Bengals":"CIN","Cleveland Browns":"CLE","Dallas Cowboys":"DAL","Denver Broncos":"DEN","Detroit Lions":"DET","Green Bay Packers":"GB","Houston Texans":"HOU","Indianapolis Colts":"IND","Jacksonville Jaguars":"JAX","Kansas City Chiefs":"KC","Las Vegas Raiders":"LV","Los Angeles Chargers":"LAC","Los Angeles Rams":"LAR","Miami Dolphins":"MIA","Minnesota Vikings":"MIN","New England Patriots":"NE","New Orleans Saints":"NO","New York Giants":"NYG","New York Jets":"NYJ","Philadelphia Eagles":"PHI","Pittsburgh Steelers":"PIT","San Francisco 49ers":"SF","Seattle Seahawks":"SEA","Tampa Bay Buccaneers":"TB","Tennessee Titans":"TEN","Washington Commanders":"WSH"};
+function teamLogo(i,cls=""){
+const name=R.teams[i], a=TEAM_ABBR[name]||"", wrap=el("span",null,"team-logo"+(cls?" "+cls:"")), size=cls==="logo-lg"?56:cls==="logo-sm"?28:40;
+wrap.append(el("span",a,"initials")); wrap.firstChild.setAttribute("aria-hidden","true");
+if(a){ const img=document.createElement("img"); img.className="team-logo-img";
+img.src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/nfl/500/"+a.toLowerCase()+".png&w=96&h=96";
+img.alt=name+" logo"; img.width=size; img.height=size; img.loading="lazy"; img.decoding="async"; img.referrerPolicy="no-referrer"; wrap.append(img); }
+return wrap;
+}
+document.addEventListener("load",e=>{ if(e.target.classList&&e.target.classList.contains("team-logo-img"))e.target.parentElement.classList.add("loaded"); },true);
+document.addEventListener("error",e=>{ if(e.target.classList&&e.target.classList.contains("team-logo-img"))e.target.remove(); },true);
 function say(m){ const l=$("#live"); l.textContent=l.textContent&&l.dataset.t==="1"?l.textContent+" "+m:m; l.dataset.t="1"; clearTimeout(say.t); say.t=setTimeout(()=>l.dataset.t="0",100); }
 const nice=d=>/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}):d;
 const lab=k=>{ const [v,d]=R.meta[k]; return R.meta.sample&&!/^\d/.test(v)?nice(d):v+", "+nice(d); };
@@ -304,7 +315,7 @@ names.split(" ").forEach(name=>{ const i=R.teams.findIndex(t=>nick(t)===name); i
 if(ui.mode==="all"){ui.mode="several";ui.teams=[...Array(32).keys()].filter(x=>x!==i);}
 else if(ui.mode==="one")ui.teams=[i]; else ui.teams=ui.teams.includes(i)?ui.teams.filter(x=>x!==i):[...ui.teams,i];
 renderSetup(); });
-b.append(el("span",String(firstPick(i)),"no")," ",el("span",name,"nm")); b.dataset.team=i; b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",firstPick(i)+" "+name+", first pick, "+R.teams[i].slice(0,-name.length-1)); box.append(b); }); g.append(box); });
+b.append(teamLogo(i)," ",el("span",name,"nm")," ",el("span","Pick "+firstPick(i),"no")); b.dataset.team=i; b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",firstPick(i)+" "+name+", first pick, "+R.teams[i].slice(0,-name.length-1)); box.append(b); }); g.append(box); });
 if(keep!=null)teamBtn(keep).focus({preventScroll:true});
 const s=$("#rounds"); s.textContent=""; for(let r=1;r<=R.meta.maxRounds;r++){ const o=el("option",String(r)); s.append(o); } ui.rounds=Math.min(ui.rounds,R.meta.maxRounds); s.value=ui.rounds;
 $("#start").textContent=ui.mode==="all"||ui.teams.length?"Start mock draft":"Choose a team to start";
@@ -327,23 +338,23 @@ function toSetup(){ stop(); document.body.classList.remove("drafting","results")
 function render(){
 if($("#room").hidden)return;
 const slot=Math.min(G.picks.length+1,total()), team=ownerOf("p"+slot), turn=userTurn(), state=replay();
-$("#clockMain").textContent=G.done?"Draft complete":"Pick "+slot+" · "+(turn?"Your turn":"CPU");
+$("#clockLogo").replaceChildren(teamLogo(team,"logo-lg")); $("#clockMain").textContent=G.done?"Draft complete":"Pick "+slot+" · "+(turn?"Your turn":"CPU");
 $("#clockSub").textContent=G.done?"":"Round "+R.order[slot-1][1]+" · "+R.teams[team]+origin(slot,team)+(G.paused?" (paused)":"");
 $("#room").classList.toggle("done",!!G.done); $("#room").classList.toggle("turn",turn);
 document.body.classList.toggle("results",!!G.done);
 const prog=$("#prog"); prog.max=total(); prog.value=G.picks.length;
-const rail=$("#rail"); rail.textContent=""; for(let s=slot;s<=Math.min(slot+7,total());s++){ const t=ownerOf("p"+s), li=el("li",null,(mine(t)?"mine":"")+(s===slot?" now":"")); li.append(el("b",String(s)),el("span",nick(R.teams[t]))); if(mine(t))li.append(el("span","your pick","sr")); rail.append(li); }
+const rail=$("#rail"); rail.textContent=""; for(let s=slot;s<=Math.min(slot+7,total());s++){ const t=ownerOf("p"+s), li=el("li",null,(mine(t)?"mine":"")+(s===slot?" now":"")); li.append(el("b",String(s)),teamLogo(t,"logo-sm"),el("span",nick(R.teams[t]))); if(mine(t))li.append(el("span","your pick","sr")); rail.append(li); }
 const u=$("#undo"); u.disabled=!G.history.length; u.setAttribute("aria-label",G.history.length?"Undo your last move":"Nothing to undo yet");
 const last=state.rows[state.rows.length-1]; let next=0; for(let s=slot+1;s<=total();s++){ if(mine(ownerOf("p"+s))){next=s;break;} }
 $("#now").textContent=G.done?"Draft complete. Your grades are below.":(last?"Last: "+nick(R.teams[last.team])+" took "+last.p.name+". ":"")+(G.paused?"Paused. Trade, browse or resume. ":turn?"Tap Draft next to a player. ":"CPU is picking. Pause to trade. ")+(next?"Your next pick after this: "+next+".":"");
-const nd=$("#needs"); nd.textContent=""; nd.append(el("strong","Needs"));
+const nd=$("#needs"); nd.textContent=""; nd.append(teamLogo(team,"logo-sm"),el("strong",nick(R.teams[team])+" needs"));
 Object.entries(state.needs[team]).sort((a,b)=>b[1]-a[1]).filter(e=>e[1]).forEach(([p,l])=>nd.append(el("span",p+" "+LV[l],"chip")));
 const fw=$("#filters"); if(!fw.children.length)Object.keys(GROUPS).forEach(k=>{ const b=btn(k,()=>{filter=k;render();}); b.dataset.f=k; fw.append(b); });
 [...fw.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));
 renderList(); renderTrack(state);
 $("#pause").textContent=G.paused?"Resume":"Pause"; $("#tradeBtn").disabled=G.done||!(turn||G.paused); renderToggles();
 const o=cpuOffer(), box=$("#offer"); box.hidden=!o; box.textContent="";
-if(o){ box.append(el("div","Trade offer from "+R.teams[o.b]+": you give "+o.ga.map(assetName).join("; ")+" ("+sum(o.ga)+"). You get "+o.gb.map(assetName).join("; ")+" ("+sum(o.gb)+").")); const row=el("div",null,"row");
+if(o){ const oh=el("div",null,"teamline"); oh.append(teamLogo(o.b),el("span","Trade offer from "+R.teams[o.b])); box.append(oh,el("div","You give "+o.ga.map(assetName).join("; ")+" ("+sum(o.ga)+"). You get "+o.gb.map(assetName).join("; ")+" ("+sum(o.gb)+").")); const row=el("div",null,"row");
 row.append(btn("Accept offer",()=>{ const r=doTrade(o.a,o.ga,o.b,o.gb); if(!r.ok)say(r.error||"That offer is no longer valid. Use Trade pick to make a new one."); }),btn("Edit offer",()=>openTrade(o)),btn("Decline offer",()=>{G.declined.push(G.picks.length+1);save();render();})); box.append(row); }
 }
 const rowCache=new Map();
@@ -374,21 +385,24 @@ const t=$("#track"), open=new Set([...t.querySelectorAll("details[open]")].map(d
 const items=[]; let round=0;
 state.rows.forEach((r,i)=>{ G.trades.forEach((x,n)=>{ if(x.after===i)items.push(tradeRow(x,n)); });
 if(r.round!==round){ if(round)items.push(el("div","Round "+round+" complete","round")); round=r.round; }
-const row=el("div",null,"pickrow"+(mine(r.team)?" mine":"")); row.append(el("div",r.slot+". "+R.teams[r.team]+origin(r.slot,r.team)+": "+r.p.name+", "+r.p.pos));
+const row=el("div",null,"pickrow"+(mine(r.team)?" mine":"")), line=el("div",null,"teamline"); line.append(teamLogo(r.team,"logo-sm"),el("span",r.slot+". "+R.teams[r.team]+origin(r.slot,r.team)+": "+r.p.name+", "+r.p.pos)); row.append(line);
 let d; if(mine(r.team))d=gradeDetails(r.slot,r.p,r.need); else{ d=el("details"); d.append(el("summary","Why this pick"),el("p","Board rank "+r.p.rank+", need "+LV[r.need]+", position value "+(R.engine.pos[r.p.pos]||0)+", plus a little chance.")); }
 d.dataset.k=r.slot; d.open=open.has(String(r.slot)); row.append(d); items.push(row); });
 G.trades.forEach((x,n)=>{ if(x.after>=state.rows.length)items.push(tradeRow(x,n)); });
 if(!items.length)items.push(el("p","No picks yet. Each pick appears here as it is made."));
 items.reverse().forEach(e=>t.append(e));
 }
-const tradeRow=(x,n)=>el("div","Trade T"+(n+1)+(x.kind==="cpu"?" (CPU)":"")+": "+R.teams[x.a]+" give "+x.ga.map(assetName).join("; ")+". "+R.teams[x.b]+" give "+x.gb.map(assetName).join("; ")+".","pickrow ok");
+const tradeRow=(x,n)=>{ const d=el("div",null,"pickrow ok"), line=el("div",null,"teamline");
+line.append(teamLogo(x.a,"logo-sm"),el("span","Trade T"+(n+1)+(x.kind==="cpu"?" (CPU)":"")+": "+R.teams[x.a]+" give "+x.ga.map(assetName).join("; ")+"."),teamLogo(x.b,"logo-sm"),el("span",R.teams[x.b]+" give "+x.gb.map(assetName).join("; ")+"."));
+d.append(line); return d; };
 let opener=null, openerKey=null;
 function openDlg(title,cls){ opener=document.activeElement; openerKey=opener&&opener.dataset.key; const d=$("#dlg"); d.className=cls||""; $("#dlgTitle").textContent=title; $("#dlgBody").textContent=""; if(!d.open)d.showModal(); return $("#dlgBody"); }
 function closeDlg(){ $("#dlg").close(); }
 $("#dlg").addEventListener("close",()=>{ const f=openerKey?$('[data-key="'+openerKey+'"]'):opener; if(f&&f.isConnected)f.focus(); });
 function openDetail(p){
 const b=openDlg(p.name), slot=G.picks.length+1, team=ownerOf("p"+Math.min(slot,total())), need=replay().needs[team][p.pos]||0;
-[["Board rank",p.rank],["Position",p.pos],["School",p.school],...(R.meta.sample?[]:[["Declaration status",p.status+", "+R.meta.board[1]]]),["Need for "+R.teams[team],LV[need]]].forEach(([k,v])=>b.append(el("p",k+": "+v)));
+[["Board rank",p.rank],["Position",p.pos],["School",p.school],...(R.meta.sample?[]:[["Declaration status",p.status+", "+R.meta.board[1]]])].forEach(([k,v])=>b.append(el("p",k+": "+v)));
+const np=el("p",null,"teamline"); np.append(teamLogo(team,"logo-sm"),el("span","Need for "+R.teams[team]+": "+LV[need])); b.append(np);
 const d=btn("Draft",()=>{closeDlg();draft(p.id);},"primary"); d.disabled=!userTurn(); b.append(d);
 }
 function openTrade(preset){
@@ -399,7 +413,7 @@ const body=openDlg("Trade picks","trade");
 const draw=()=>{
 const keep=document.activeElement&&document.activeElement.dataset.k; body.textContent="";
 const sel=(label,k,opts)=>{ const w=el("label",label+" "), x=el("select"); x.dataset.k=k; opts.forEach(t=>{ const o=el("option",R.teams[t]); o.value=t; x.append(o); }); x.value=s[k]; x.onchange=()=>{ s[k]=+x.value; s[k==="a"?"ga":"gb"]=[]; if(s.a===s.b){s.b=[...Array(32).keys()].find(t=>t!==s.a); s.gb=[];} s.res=null; draw(); }; w.append(x); return w; };
-const side=(title,team,key)=>{ const w=el("div"); w.append(el("h3",title+" (total "+sum(s[key])+")")); const l=el("div",null,"assets");
+const side=(title,team,key)=>{ const w=el("div"), h=el("h3"); h.append(teamLogo(team,"logo-sm"),title+" · "+R.teams[team]+" (total "+sum(s[key])+")"); w.append(h); const l=el("div",null,"assets");
 assetsOf(team).forEach(a=>{ const used=moved(a), on=s[key].includes(a), c=btn(assetName(a)+" · "+assetValue(a)+(a[0]==="p"&&+a.slice(1)>total()?" · not drafted in this mock":"")+(used?" · already traded once":""),()=>{
 if(on)s[key]=s[key].filter(x=>x!==a); else if(s[key].length<3)s[key]=[...s[key],a]; else{ s.res={ok:false,error:"Each side holds at most 3 picks."}; draw(); return; }
 s.res=null; draw(); }); c.dataset.k=key+a; c.disabled=used; c.setAttribute("aria-pressed",on); l.append(c); }); w.append(l); return w; };
@@ -432,14 +446,14 @@ const copied=el("span"); copied.id="expmsg"; copied.setAttribute("role","status"
 const how=el("p","Grades come from board rank, team need and position value. "), hl=el("a","How grades work");
 hl.href=(shared?"../":"")+"draft-grades-methodology/"+(location.protocol==="file:"?"index.html":""); how.append(hl); b.append(how);
 const state=replay();
-G.teams.forEach(t=>{ const r=teamReport(t,state), sec=el("section"); sec.append(el("h3",R.teams[t]));
+G.teams.forEach(t=>{ const r=teamReport(t,state), sec=el("section"), h=el("h3"); h.append(teamLogo(t,"logo-lg"),el("span",R.teams[t])); sec.append(h);
 if(!r.cls){ sec.append(el("p","No picks in these rounds, so there is no grade. Add rounds in a new draft.")); b.append(sec); return; }
 const card=el("div",null,"scorecard"), facts=el("div",null,"facts");
 card.append(el("p",r.cls.letter,"grade"),el("p","Class score "+r.cls.score+" of 100. Pick average "+r.cls.avg.toFixed(1)+", trade adjustment "+(r.cls.adj>0?"+":"")+r.cls.adj.toFixed(1)+"."));
 facts.append(el("p","Best value: "+(r.best?r.best.p.name+" at "+r.best.slot:"none")+". Biggest reach: "+(r.reach?r.reach.p.name+" at "+r.reach.slot:"none")+"."),
 el("p","Needs filled: "+(r.filled.join(", ")||"none")+". Missed: "+(r.missed.join(", ")||"none")+"."));
 sec.append(card,facts);
-r.picks.forEach(q=>{ const d=el("div",null,"pickrow"); d.append(el("div",q.slot+". "+q.p.name+", "+q.p.pos+origin(q.slot,r.team)+". "+q.g.why),gradeDetails(q.slot,q.p,q.need)); sec.append(d); }); b.append(sec); });
+r.picks.forEach(q=>{ const d=el("div",null,"pickrow"), line=el("div",null,"teamline"); line.append(teamLogo(r.team,"logo-sm"),el("span",q.slot+". "+q.p.name+", "+q.p.pos+origin(q.slot,r.team)+". "+q.g.why)); d.append(line,gradeDetails(q.slot,q.p,q.need)); sec.append(d); }); b.append(sec); });
 if(G.trades.length){ b.append(el("h3","Trades")); G.trades.forEach((x,n)=>b.append(tradeRow(x,n))); }
 document.body.classList.add("results"); say("Draft complete. Grades are ready."); $("#h-res").focus();
 }

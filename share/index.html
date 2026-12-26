@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://a.espncdn.com; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <title>Shared mock draft | TradeUpRoom</title>
 <meta name="description" content="A read-only view of a shared 2027 mock draft.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="canonical" href="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/share/">
-<meta property="og:url" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/share/">
+<link rel="canonical" href="https://tradeuproom.com/share/">
+<meta property="og:url" content="https://tradeuproom.com/share/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TradeUpRoom">
 <meta property="og:title" content="Shared mock draft | TradeUpRoom">
 <meta property="og:description" content="A read-only view of a shared 2027 mock draft.">
-<meta property="og:image" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/share.png">
+<meta property="og:image" content="https://tradeuproom.com/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TradeUpRoom 2027 mock draft simulator">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shared mock draft | TradeUpRoom">
 <meta name="twitter:description" content="A read-only view of a shared 2027 mock draft.">
-<meta name="twitter:image" content="https://rashid-freelancer.github.io/nfl-draft-simulator-preview/img/share.png">
+<meta name="twitter:image" content="https://tradeuproom.com/img/share.png">
 <meta name="twitter:image:alt" content="TradeUpRoom 2027 mock draft simulator">
 <meta name="theme-color" content="#1b0070">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
@@ -49,7 +49,7 @@
 <h2 id="h-setup">Pick your teams</h2>
 <div class="row modes" role="group" aria-labelledby="h-setup" id="modes">
 <button data-mode="one">One team</button><button data-mode="several">Several</button><button data-mode="all">All 32</button></div>
-<p class="help legend">The number on each team is its first pick.</p>
+<p class="help legend">Each team logo is shown with its first pick.</p>
 <div class="row" id="bulk"><button id="selAll">Select all teams</button><button id="clrAll">Clear teams</button></div>
 <div class="teams" id="teams" role="group" aria-label="Teams"></div>
 <details id="more"><summary><span id="moreSum"></span></summary>
@@ -65,7 +65,7 @@
 <section id="results" hidden aria-labelledby="h-res"><h2 id="h-res" tabindex="-1">Your draft class</h2><div id="resBody"></div></section>
 
 <section id="room" hidden aria-label="Draft room">
-<div id="clock"><div><strong id="clockMain" tabindex="-1"></strong><span id="clockSub"></span></div><div class="ctl"><button id="pause">Pause</button><button id="undo">Undo</button></div></div>
+<div id="clock"><span id="clockLogo" aria-hidden="true"></span><div class="clocktext"><strong id="clockMain" tabindex="-1"></strong><span id="clockSub"></span></div><div class="ctl"><button id="pause">Pause</button><button id="undo">Undo</button></div></div>
 <progress id="prog" max="1" value="0" aria-label="Picks made"></progress>
 <ol id="rail" aria-label="Upcoming picks"></ol>
 <div id="status"><p id="instantNote" class="ok"></p><p id="now"></p></div>
@@ -94,7 +94,7 @@
 </div>
 <nav class="bnav" aria-label="Quick links"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4c-7-1-15 4-16 16 8 1 16-6 16-16zM8 16l8-8M10 11l3 3M13 8l3 3"/></svg>Mock draft</a><a href="../big-board/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM8 9h1M8 13h1M8 17h1M12 9h5M12 13h5M12 17h5"/></svg>Big board</a><a href="../draft-order/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6h10M10 12h10M10 18h10M4 5l2-1v5M4 15h3l-3 5h3"/></svg>Order</a><a href="../trade-value-chart/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg>Trade chart</a></nav>
 <footer class="site"><div class="wrap">
-<p>Made by Owen Fairbanks. TradeUpRoom is independent, not affiliated with, endorsed or sponsored by the NFL, its teams or the NFLPA. Names and marks belong to their owners. No logos are used.</p>
+<p>Made by Owen Fairbanks. TradeUpRoom is independent, not affiliated with, endorsed or sponsored by the NFL, its teams or the NFLPA. Team names and logos identify each team; marks belong to their owners.</p>
 <nav aria-label="Site information"><a href="../about/">About</a> <a href="../author/owen-fairbanks/">Owen Fairbanks</a> <a href="../sources/">Sources</a> <a href="../corrections/">Corrections</a> <a href="../contact/">Contact</a> <a href="../privacy/">Privacy</a> <a href="../terms/">Terms</a> <a href="../accessibility/">Accessibility</a></nav>
 <p>Contact: <a href="mailto:contact@tradeuproom.com">contact@tradeuproom.com</a></p>
 <p>Preview edition. Hosting is planned with Hostinger.</p>

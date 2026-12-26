@@ -1,4 +1,8 @@
 "use strict";
+// team marks: hide initials once loaded, fall back to initials if the CDN fails
+document.addEventListener("load",e=>{ if(e.target.classList&&e.target.classList.contains("team-logo-img"))e.target.parentElement.classList.add("loaded"); },true);
+document.addEventListener("error",e=>{ if(e.target.classList&&e.target.classList.contains("team-logo-img"))e.target.remove(); },true);
+document.querySelectorAll("img.team-logo-img").forEach(i=>{ if(i.complete&&i.naturalWidth)i.parentElement.classList.add("loaded"); else if(i.complete)i.remove(); });
 // Opening the folder from disk: point folder links at their index.html
 if(location.protocol==="file:") document.querySelectorAll("a[href]").forEach(a=>{
   const h=a.getAttribute("href"); if(/^\.{1,2}\//.test(h)&&h.endsWith("/")) a.setAttribute("href",h+"index.html");
