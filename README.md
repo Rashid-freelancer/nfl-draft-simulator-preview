@@ -1,4 +1,4 @@
-# TradeUpRoom preview (v8 logo and deep-check reconciliation)
+# TradeUpRoom preview (v9 logo and deep-check reconciliation)
 
 Checking-only preview. TradeUpRoom / tradeuproom.com branding, Owen Fairbanks author and owner, contact@tradeuproom.com. Domain purchased 26 Dec 2026; Cloudflare nameservers active and origin SSL active. Mailbox creation still needs verification. Every page noindex, robots Disallow all, sitemap lists no URLs, not launched. Internal draft data still needs real board, order and needs before public launch.
 
